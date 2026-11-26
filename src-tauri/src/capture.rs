@@ -96,7 +96,13 @@ pub fn run(app: &AppHandle, origin: (i32, i32), r: Region, o: &Opts) -> Result<S
                 let h = cur.height();
                 parts.push(imageops::crop_imm(&cur, 0, h - d as u32, cur.width(), d as u32).to_image());
             }
-            None => { parts.push(cur); clicks = (clicks / 2).max(1); } // mất dấu: giảm bước cuộn
+            None if clicks > 1 => {
+                mouse.scroll(-clicks, Axis::Vertical).map_err(e)?;
+                sleep(Duration::from_millis(o.delay));
+                clicks = (clicks / 2).max(1);
+                continue;
+            }
+            None => parts.push(cur),
         }
         prev = cl;
         let _ = app.emit("cap-frame", parts.len());

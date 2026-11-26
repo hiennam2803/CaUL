@@ -106,6 +106,7 @@ src-tauri/
 - Chỉ chụp trên màn hình chứa lớp phủ, chưa chọn được màn hình khác.
 - Trang có thanh cố định (header, footer dính) trong vùng chọn sẽ bị lặp ở chỗ ghép. Hãy chọn vùng chỉ gồm phần nội dung cuộn.
 - Trang cuộn mượt hoặc có hoạt ảnh có thể ghép lệch. Tăng "Khoảng nghỉ" nếu gặp.
+- Nếu bước cuộn quá lớn khiến app không tìm được phần ảnh trùng, app sẽ cuộn lại và tự giảm bước trước khi thử tiếp.
 - Linux chạy tốt trên X11. Wayland thường chặn phím tắt toàn cục, giả lập cuộn chuột và chụp màn hình.
 - Linux: nội dung clipboard mất khi thoát CaUL.
 - Ảnh quá dài có thể chiếm nhiều RAM khi chép vào clipboard.
